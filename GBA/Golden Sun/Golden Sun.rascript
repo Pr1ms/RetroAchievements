@@ -138,7 +138,7 @@ achievement(
 achievement(
     title = "Mad Dash", points = 5,
     description = "Find out what happened to the Bandit Trio", id = 34228, 
-    trigger = saveProtection() && location(0x0018) && prev(bit0(0x814d)) < bit0(0x814d)
+    trigger = saveProtection() && (location(0x0017) || location(0x0018)) && prev(bit0(0x814d)) < bit0(0x814d)
 )
 
 achievement(
@@ -410,7 +410,7 @@ achievement(title="Concealed Identity", points=1, type="missable",
 
 achievement(title="Treasures of the Sanctum", points=2, type="missable",
              description="Open every chest in Sol Sanctum",
-             trigger=saveProtection() && prev(bit0(0x8228)) == 0 && location(0x000b) && measured(bit1(0x8220) + bit2(0x8220) + bit0(0x8228) == 3, when=bit2(0x8140) == 1 && bit1(0x814f) == 0) 
+             trigger=saveProtection() && prev(bit0(0x8228)) == 0 && location(0x000b) && measured(bit1(0x8220) + bit2(0x8220) + bit0(0x8228) == 3) 
 )
 
 // chestList = [[bitX(addr), location]]
@@ -424,9 +424,228 @@ function generalCaseChestCollection(chestList){
     return measured(sum == length(chestList), when=word(0x8400) != 0x0001) && delta
 }
 
+achievement(title="Little Souvenirs from Home", points = 5,
+            description="Open every chest in Vale and Vale Cave",
+            trigger=saveProtection() && generalCaseChestCollection([
+            // Vale
+            [bit0(0x8225), 0x001c], 
+            // Vale Cave
+            [bit2(0x8238), 0x005e], 
+            [bit3(0x8238), 0x005e]])
+)
+
+achievement(title="Wait, That's Not the Djinni I'm Looking For", points = 5,
+            description="Open the chest in Vault Cave",
+            trigger=saveProtection() && location(0x0061) && prev(bit4(0x8238)) < bit4(0x8238)
+)
+
+achievement(title="A Long Backtrack Later", points = 5,
+            description="Open every chest in Bilibin, Bilibin Cave and Goma Cave",
+            trigger=saveProtection() && generalCaseChestCollection([
+            // Bilibin
+            [bit6(0x814b), 0x0021], 
+            // Bilibin Cave
+            [bit5(0x822b), 0x0030], 
+            [bit6(0x822b), 0x002f], 
+            [bit6(0x8238), 0x002f], 
+            [bit7(0x8238), 0x002f],
+            // Goma Cave
+            [bit7(0x8229), 0x001b]])
+)
+
+achievement(title="Chests Tucked in a Trunk", points = 5,
+            description="Open every chest in Kolima Forest and Tret Tree",
+            trigger=saveProtection() && generalCaseChestCollection([
+            // Kolima Forest
+            [bit0(0x8220), 0x002b], 
+            // Tret Tree
+            [bit3(0x822b), 0x002d], 
+            [bit4(0x822b), 0x002d]])
+)
+
 achievement(title="Stealing from the Elderly", points = 5,
             description="Open every chest in Imil and Mercury Lighthouse",
-            trigger=saveProtection() && generalCaseChestCollection([[bit6(0x8224), 0x33], [bit0(0x822c), 0x32], [bit4(0x822c), 0x36], [bit5(0x822c), 0x35], [bit6(0x822c), 0x37], [bit7(0x822c), 0x37]])
+            trigger=saveProtection() && generalCaseChestCollection([
+            // Imil
+            [bit6(0x8224), 0x0033], 
+            [bit0(0x822c), 0x0032],
+            // Mercury Lighthouse
+            [bit4(0x8226), 0x0036],
+            [bit5(0x8226), 0x0035], 
+            [bit6(0x8226), 0x0037], 
+            [bit7(0x8226), 0x0037]])
+)
+
+achievement(title="Lost My Way, Found Some Loot", points = 5,
+            description="Open every chest in Fuchin Falls Cave and Mogall Forest",
+            trigger=saveProtection() && generalCaseChestCollection([
+            // Fuchin Falls Cave
+            [bit3(0x822d), 0x0041], 
+            [bit4(0x8222), 0x0042],
+            // Mogall Forest
+            [bit2(0x8223), 0x0046],
+            [bit3(0x8223), 0x0045]])
+)
+
+achievement(title="Your Mine Is All Dried up Now", points = 5,
+            description="Open every chest in Alpine Crossing and Altin Peak",
+            trigger=saveProtection() && generalCaseChestCollection([
+            // Alpine Crossing
+            [bit2(0x822f), 0x0058], 
+            // Altin Peak
+            [bit3(0x822f), 0x0059],
+            [bit4(0x822f), 0x005a],
+            [bit5(0x822f), 0x005a],
+            [bit6(0x822f), 0x005a],
+            [bit7(0x822f), 0x005b]])
+)
+
+achievement(title="Time to Open Your Third Eye", points = 5,
+            description="Open every chest in Lama Temple and Lamakan Desert",
+            trigger=saveProtection() && generalCaseChestCollection([
+            // Lama Temple 
+            [bit1(0x822e), 0x004a], 
+            // Lamakan Desert
+            [bit7(0x8220), 0x0053],
+            [bit7(0x822e), 0x0051],
+            [bit0(0x822f), 0x0054],
+            [bit0(0x8221), 0x0056],
+            [bit1(0x822f), 0x0057],
+            [bit6(0x822e), 0x00f4]])
+)
+
+achievement(title="Taking Back from the Thieves", points = 10,
+            description="Open every chest in Lunpa and Lunpa Fortress",
+            trigger=saveProtection() && generalCaseChestCollection([
+            // Lunpa
+            [bit4(0x8231), 0x0016], 
+            [bit5(0x8231), 0x0016], 
+            [bit6(0x8231), 0x0016], 
+            [bit7(0x8231), 0x0016], 
+            [bit0(0x8232), 0x0016], 
+            [bit1(0x8232), 0x0016], 
+            // Lunpa Fortress
+            [bit2(0x8234), 0x00a0],
+            [bit3(0x8234), 0x00a0],
+            [bit4(0x8234), 0x00a0],
+            [bit5(0x8234), 0x00a0],
+            [bit7(0x8234), 0x00a3]])
+)
+
+achievement(title="I'll Pay Myself for Years of Service Master", points = 3,
+            description="Open every chest in Kalay and Kalay Tunnel",
+            trigger=saveProtection() && generalCaseChestCollection([
+            // Kalay
+            [bit6(0x8230), 0x0067], 
+            // Kalay Tunnel
+            [bit4(0x8223), 0x009c],
+            [bit5(0x8223), 0x009c],
+            [bit6(0x8223), 0x009c],
+            [bit0(0x8224), 0x009c],            
+            [bit1(0x8224), 0x009c],
+            [bit2(0x8224), 0x009a]])
+)
+
+achievement(title="The Riches of Tolbi", points = 5,
+            description="Open every chest in Altmiller Cave, Tolbi, Tolbi Docks and Gondowan Cave",
+            trigger=saveProtection() && generalCaseChestCollection([
+            // Altmiller Cave
+            [bit0(0x8226), 0x0097], 
+            [bit4(0x8233), 0x0094],
+            [bit5(0x8233), 0x0096],
+            // Tolbi
+            [bit1(0x8233), 0x0087],
+            // Tolbi Docks
+            [bit6(0x8232), 0x0070],  
+            // Gondowan Cave
+            [bit0(0x8234), 0x009d],
+            [bit1(0x8234), 0x009d]])
+)
+
+achievement(title="There's Plenty Lying Around for a Desertic Area", points = 5,
+            description="Open every chest in Suhalla, Suhalla Desert and Suhalla Gate",
+            trigger=saveProtection() && generalCaseChestCollection([
+            // Suhalla
+            [bit2(0x8235), 0x00a7], 
+            // Suhalla Desert
+            [bit1(0x8236), 0x00a4],
+            [bit2(0x8236), 0x00a5],
+            [bit3(0x8236), 0x00a5],
+            // Suhalla Gate
+            [bit4(0x8236), 0x00aa]])
+)
+
+achievement(title="A Pirate's Plunder", points = 10,
+            description="Open every chest in Crossbone Isle, Crossbone Isle Cave and the Pirate Ship",
+            trigger=saveProtection() && generalCaseChestCollection([
+            // Crossbone Isle
+            [bit0(0x8218), 0x0071], 
+            [bit1(0x8218), 0x0071], 
+            // Crossbone Isle Cave: Level -1
+            [bit2(0x8218), 0x0073], 
+            [bit3(0x8218), 0x0073], 
+            [bit4(0x8218), 0x0073], 
+            [bit5(0x8218), 0x0073], 
+            // Crossbone Isle Cave: Level -2
+            [bit6(0x8218), 0x0074], 
+            [bit7(0x8218), 0x0074], 
+            [bit0(0x8219), 0x0074], 
+            [bit1(0x8219), 0x0074], 
+            // Crossbone Isle Cave: Level -3
+            [bit2(0x8219), 0x0075], 
+            [bit3(0x8219), 0x0075], 
+            [bit4(0x8219), 0x0075], 
+            [bit5(0x8219), 0x0075], 
+            // Crossbone Isle Cave: Level -4
+            [bit6(0x8219), 0x0076], 
+            [bit7(0x8219), 0x0076], 
+            [bit0(0x821a), 0x0076], 
+            [bit1(0x821a), 0x0076], 
+            // Crossbone Isle Cave: Level -5
+            [bit2(0x821a), 0x0077], 
+            [bit3(0x821a), 0x0077], 
+            [bit4(0x821a), 0x0077], 
+            [bit5(0x821a), 0x0077], 
+            // Crossbone Isle Cave: Level -6
+            [bit6(0x821a), 0x0078], 
+            [bit7(0x821a), 0x0078], 
+            [bit0(0x821b), 0x0078], 
+            [bit1(0x821b), 0x0078], 
+            // Crossbone Isle Cave: Level -7
+            [bit2(0x821b), 0x0079], 
+            [bit3(0x821b), 0x0079], 
+            [bit4(0x821b), 0x0079], 
+            [bit5(0x821b), 0x0079], 
+            // Crossbone Isle Cave: Level -8
+            [bit6(0x821b), 0x007a], 
+            [bit7(0x821b), 0x007a], 
+            [bit0(0x821c), 0x007a], 
+            [bit1(0x821c), 0x007a], 
+            // Crossbone Isle Cave: Level -9
+            [bit2(0x821c), 0x007b], 
+            [bit3(0x821c), 0x007b], 
+            [bit4(0x821c), 0x007b], 
+            [bit5(0x821c), 0x007b], 
+            // Pirate Ship
+            [bit6(0x821c), 0x007d]])
+)
+
+achievement(title="Final Pieces of Gear", points = 10,
+            description="Open every chest in Venus Lighthouse, Lalivero, Road to Babi Lighthouse and Tunnel Ruins",
+            trigger=saveProtection() && generalCaseChestCollection([
+            // Venus Lighthouse
+            [bit4(0x8226), 0x00b7], 
+            [bit5(0x8226), 0x00b9], 
+            [bit6(0x8226), 0x00ba], 
+            [bit7(0x8226), 0x00b6], 
+            [bit0(0x8227), 0x00b6], 
+            // Lalivero
+            [bit0(0x8237), 0x00b2],
+            // Road to Babi Lighthouse
+            [bit4(0x8237), 0x00b1],
+            // Tunnel Ruins
+            [bit2(0x8226), 0x00ad],
+            [bit3(0x8226), 0x00ad]])
 )
 
 achievement(title="A Mayor's Reward", points=5, type="missable",
@@ -437,6 +656,16 @@ achievement(title="A Mayor's Reward", points=5, type="missable",
 achievement(title="I'll Leave the Village in Your Hands", points=1, type="missable",
             description="Enter Imil's sanctuary after lighting Mercury's lighthouse and let Mia say goodbye to her friends",
             trigger=saveProtection() && location(0x0033) && prev(bit6(0x8145)) < bit6(0x8145)
+)
+
+achievement(title="The Ki to Crossing the Forest", points=3,
+            description="Obtain the Orb of Force and talk to Master Nyunpa",
+            trigger=saveProtection() && location(0x003d) && prev(bit3(0x8152)) < bit3(0x8152)
+)
+
+achievement(title="What the Warrior Did... It Is Not Chi", points=1, type="missable",
+            description="Make the log fall in Xian's temple and learn about Chi",
+            trigger=saveProtection() && location(0x003d) && prev(bit3(0x8153)) < bit3(0x8153)
 )
 
 achievement(title="Whispers of the Trees", points=1, type="missable",
@@ -454,16 +683,99 @@ achievement(
 )
 
 achievement(
-    title = "So What If I Nudged It with Psynergy?", points = 5,
+        title = "So What If I Nudged It with Psynergy?", points = 5,
         description = "Multiply your bet by at least 5 at the Lucky Dice in Tolbi",    
         trigger = saveProtection() && location(0x01fd) && prev(dword(0x7c00)) == 0 && dword(0x7c00) >= 5 * dword(0x7c0c)
 )
 
 achievement(
-    title = "Wheels and Whirls", points = 5,
+        title = "Wheels and Whirls", points = 5,
         description = "Obtain any reward at the Lucky Wheels in Tolbi",    
         trigger = saveProtection() && location(0x0089) && prev(word(0x7e7c)) == 0xffff && word(0x7e7c) > 0 && word(0x7e7c) < 0xffff
 )
+
+achievement(
+        title = "Couldn't we just use the Douse Drop?", points = 10,
+        description = "In a single session, make your way through Lamakan desert without being damaged by the extreme heat - Renter from Lama Temple's side to retry",
+        trigger = never(prev(word(0x8472) == 0x0258) && word(0x8472) == 0x0000) && 
+                  never(prev(location(0x0059)) && location(0x0002)) && 
+                  once(prev(location(0x0002)) && location(0x0059) && word(0x8402) == 0x0001) &&
+                  trigger_when(prev(location(0x005c)) && location(0x0002))
+)
+
+rareDrops = [
+    [0xa3, "Prophet's Hat", 0x68, "Dread Hound", "Death Curse Prophecy"],
+    [0x86, "Aura Gloves", 0x5a, "Magicore", "Warding Mittens"],
+    [0x23, "Giant Axe", 0x66, "Earth Golem", "Woodcutting Meltdown"],
+    [0x70, "Feathered Robe", 0x63, "Wild Gryphon", "Wearable Windshield"],
+    [0x55, "Spiked Armor", 0x6f, "Chimera Mage", "Come and Hug Me!"],
+    [0x40, "Zodiac Wand", 0x67, "Grand Golem", "Shining Star on a Stick"],
+    [0x19, "Kikuichimonji", 0x6a, "Fenrir", "Asura's Light"],
+    [0x31, "Blessed Mace", 0x58, "Thunder Lizard", "Life Force Reservoir"]
+]
+
+function anyUniqueDrop(){
+    monsterMatch = always_false()
+    dropTrigger = always_false()
+    for rareDrop in rareDrops {
+        monsterId = rareDrop[2]
+        itemId = rareDrop[0]
+        for index in range(0, 6)
+        {
+            monsterMatch = monsterMatch || byte(0x389a0 + 332 * index) == monsterId
+        }
+        for index in range(0, 3)
+        {
+            dropTrigger = dropTrigger || trigger_when(prev(word(0x38588 + index * 2)) == 0 && word(0x38588 + index * 2) == itemId)
+        }
+    }
+    return saveProtection() && location(0x01fe) && monsterMatch && dropTrigger  
+} 
+
+achievement(
+        title="So You're the Only One That Could Drop That?", points = 5,
+        description = "Obtain any of the unique monster drops",
+        trigger = anyUniqueDrop()
+)
+
+function isaacPickedUpItem(itemId)
+{
+    result = always_false()
+    for index in range(0, 14)
+    {
+        result = result || (prev(byte(0x8500 + 0xd8 + 2 * index)) == 0 && byte(0x8500 + 0xd8 + 2 * index) == itemId)
+    }
+    return result
+}
+
+achievement(
+        title="Natural Born Athlete", points = 10, type = "missable",
+        description = "During the Colloseum Finals, reach the center of the Arena before your opponent for all three 3 rounds without using any Psynergy shortcuts - Keep the received gear on you as proof",
+        trigger = saveProtection() &&               
+                   
+                  never(word(0x8400) != 0x01fe && word(0x8400) < 0x008c && word(0x8400) > 0x0091) && // resets for the stored hits                                       
+                 
+                // never(bit1(0x80a0) > 0) && never(bit3(0x80a0) > 0) && never(bit4(0x80a0) > 0) && // Round 1 possible cheats
+                // never(bit0(0x80a6) > 0) && never(bit1(0x80a6) > 0) && never(bit2(0x80a6) > 0) && never(bit3(0x80a6) > 0) && never(bit4(0x80a6) > 0) && never(byte(0x80a8) > 0) && never(byte(0x80a9) > 0) && never(byte(0x80aa) > 0) && // Round 2 possible cheats
+                // never(bit0(0x80ac) > 0) && never(bit1(0x80ac) > 0) && never(bit2(0x80ac) > 0) && never(bit3(0x80ac) > 0) && never(byte(0x80ae) > 0)  &&// Round 3 possible cheats  
+                 
+                 measured(tally(3, once(byte(0x85d8) == 0x78 || byte(0x85da) == 0x78 || byte(0x85dc) == 0x78 || byte(0x85de) == 0x78 || byte(0x85e0) == 0x78 ||
+                    byte(0x85e2) == 0x78 || byte(0x85e4) == 0x78 || byte(0x85e6) == 0x78 || byte(0x85e8) == 0x78 || byte(0x85ea) == 0x78 ||
+                    byte(0x85ec) == 0x78 || byte(0x85ee) == 0x78 || byte(0x85f0) == 0x78 || byte(0x85f2) == 0x78 || byte(0x85f4) == 0x78),
+                  once(byte(0x85d8) == 0x4d || byte(0x85da) == 0x4d || byte(0x85dc) == 0x4d || byte(0x85de) == 0x4d || byte(0x85e0) == 0x4d ||
+                    byte(0x85e2) == 0x4d || byte(0x85e4) == 0x4d || byte(0x85e6) == 0x4d || byte(0x85e8) == 0x4d || byte(0x85ea) == 0x4d ||
+                    byte(0x85ec) == 0x4d || byte(0x85ee) == 0x4d || byte(0x85f0) == 0x4d || byte(0x85f2) == 0x4d || byte(0x85f4) == 0x4d), 
+                   once(byte(0x85d8) == 0x03 || byte(0x85da) == 0x03 || byte(0x85dc) == 0x03 || byte(0x85de) == 0x03 || byte(0x85e0) == 0x03 ||
+                    byte(0x85e2) == 0x03 || byte(0x85e4) == 0x03 || byte(0x85e6) == 0x03 || byte(0x85e8) == 0x03 || byte(0x85ea) == 0x03 ||
+                    byte(0x85ec) == 0x03 || byte(0x85ee) == 0x03 || byte(0x85f0) == 0x03 || byte(0x85f2) == 0x03 || byte(0x85f4) == 0x03)), 
+                  when = bit1(0x80a0) == 0 && bit3(0x80a0) == 0 && bit4(0x80a0) == 0 && // Round 1 possible cheats
+                  bit0(0x80a6) == 0 && bit1(0x80a6) == 0 && bit2(0x80a6) == 0 && bit3(0x80a6) == 0 && bit4(0x80a6) == 0 && byte(0x80a8) == 0 && byte(0x80a9) == 0 && byte(0x80aa) == 0 && // Round 2 possible cheats
+                  bit0(0x80ac) == 0 && bit1(0x80ac) == 0 && bit2(0x80ac) == 0 && bit3(0x80ac) == 0 && byte(0x80ae) == 0) && // Round 3 possible cheats  
+                  
+                    isaacPickedUpItem(0x03)  // trigger when getting the Claymore 
+                 
+)
+
 
 // SUBSET ACHIEVEMENTS
 
@@ -510,18 +822,7 @@ for luckyWheelsItem in luckyWheelsItems{
     )
 }
 
-rareDrops = [
-    [0xa3, "Prophet's Hat", 0x68, "Dread Hound", "Death Curse Prophecy"],
-    [0x86, "Aura Gloves", 0x5a, "Magicore", "Warding Mittens"],
-    [0x23, "Giant Axe", 0x66, "Earth Golem", "Woodcutting Meltdown"],
-    [0x70, "Feathered Robe", 0x63, "Wild Gryphon", "Wearable Windshield"],
-    [0x55, "Spiked Armor", 0x6f, "Chimera Mage", "Come and Hug Me!"],
-    [0x40, "Zodiac Wand", 0x67, "Grand Golem", "Shining Star on a Stick"],
-    [0x19, "Kikuichimonji", 0x6a, "Fenrir", "Asura's Light"],
-    [0x31, "Blessed Mace", 0x58, "Thunder Lizard", "Life Force Reservoir"]
-]
-
-function monsterDroppedItem(monsterId, itemId){
+function monsterDroppedItemTrigger(monsterId, itemId){
     monsterMatch = always_false()
     dropTrigger = always_false()
     for index in range(0, 6)
@@ -535,11 +836,10 @@ function monsterDroppedItem(monsterId, itemId){
     return saveProtection() && location(0x01fe) && monsterMatch && dropTrigger  
 } 
 
-
 for rareDrop in rareDrops{
     achievement(
         title = rareDrop[4], points = 10, set=achievementsetluckoftheadepts,
         description = "Collect the " + rareDrop[1] + " from a " + rareDrop[3],    
-        trigger = monsterDroppedItem(rareDrop[2], rareDrop[0])
+        trigger = monsterDroppedItemTrigger(rareDrop[2], rareDrop[0])
     )
 }
