@@ -117,7 +117,8 @@ function common_mons(){
 function inGame() => word(0x11e8) == 0x0001
 
 function battleWonAgainst(pkmnId) => word(0x8766) > 0 && prev(word(0x873c)) != 0 && prev(word(0x87a8)) == pkmnId && word(0x873c) == 0 && word(0x87a8) == 0 && word(0x87d2) == 0
-function bossBeaten() => byte(0x97a0) == 0x0a && prev(byte(tbyte(0x50f8) + 0xa0c6) == 0) && byte(tbyte(0x50f8) + 0xa0c6) == 1
+function mythBossBeaten() => byte(0x97a0) == 0x0a && prev(byte(tbyte(0x50f8) + 0xa0c6) == 0) && byte(tbyte(0x50f8) + 0xa0c6) == 1
+function storyBossBeaten() => byte(0x97a0) == 0x12 && prev(byte(tbyte(0x50f8) + 0xa0c6) == 0) && byte(tbyte(0x50f8) + 0xa0c6) == 1
 
 rich_presence_conditional_display(word(0x11e8) == 0x0000, "In Main Menu")
 
@@ -237,28 +238,28 @@ achievement(
     title = "The Lost Archipelago", points = 10, type = "progression",
     description = "Complete \"The Lost Archipelago\" Myth under True Ending conditions",
     trigger = inGame() && word(tbyte(0x50f8) + 0xa07c) == 0x01 && word(tbyte(0x50f8) + 0xa0f6) <= 5 &&
-              bossBeaten() 
+              mythBossBeaten() 
 )
 
 achievement(
     title = "Overflowing Abundance", points = 10, type = "progression",
     description = "Complete \"Overflowing Abundance\" Myth under True Ending conditions",
     trigger = inGame() && word(tbyte(0x50f8) + 0xa07c) == 0x00 && word(tbyte(0x50f8) + 0xa0f6) <= 5 &&
-              bossBeaten()
+              mythBossBeaten()
 )
 
 achievement(
     title = "The Original Sinner", points = 10, type = "progression",
     description = "Complete \"The Original Sinner\" Myth under True Ending conditions",
     trigger = inGame() && word(tbyte(0x50f8) + 0xa07c) == 0x02 && word(tbyte(0x50f8) + 0xa0f6) <= 5 &&
-              bossBeaten()
+              mythBossBeaten()
 )
 
 achievement(
     title = "Nightmare After Christmas", points = 10,
     description = "Complete \"Nightmare After Christmas\" Story",
     trigger = inGame() && word(tbyte(0x50f8) + 0xa07c) == 0x03 && 
-              byte(0x97a0) == 0x12 && prev(byte(tbyte(0x50f8) + 0xa0c6) == 0) && byte(tbyte(0x50f8) + 0xa0c6) == 1
+              storyBossBeaten()
 )
 
 // TRUE ENDINGS FOR MYTHS
@@ -274,9 +275,9 @@ achievement(
     title = "Death Became Known Once More", points = 1,
     description = "Read the True Ending to \"Overflowing Abundance\" in the Archive and talk to Yfa about it",
     trigger = never(!inGame()) &&
-              (prev(byte(0x16e61) == 0xff && dword(0x16e64) == 0x07) || prev(bit6(tbyte(0x50f8) + 0x8e84) == 0)) &&
-              (once(byte(0x16e61) == 0xff && dword(0x16e64) == 0x08) && bit6(tbyte(0x50f8) + 0x8e84) == 1)
-)
+              once(prev(byte(0x36862)) == 0x02 && byte(0x36862) == 0x0e) &&
+              once(byte(0x16e61) == 0xff && prev(dword(0x16e64) == 0x07) &&  dword(0x16e64) == 0x08)
+)             
 
 achievement(
     title = "The Truth About the Distortion World", points = 1,
@@ -299,26 +300,26 @@ achievement(
 achievement(
     title = "No Time for Small Fish", points = 10,
     description = "Beat one of the three starting Myth's Boss having beaten all sub-Bosses and only them beforehand",
-    trigger = inGame() && byte(tbyte(0x50f8) + 0xa0f6) == 9 && common_mons() == 0 && bossBeaten() 
+    trigger = inGame() && byte(tbyte(0x50f8) + 0xa0f6) == 9 && common_mons() == 0 && mythBossBeaten() 
 )
 
 achievement(
     title = "Extra Gear Is for Children", points = 10,
     description = "Beat one of the three starting Myth's Boss without any preparation",
-    trigger = inGame() && byte(tbyte(0x50f8) + 0xa0f6) == 0 && common_mons() == 0 && bossBeaten() 
+    trigger = inGame() && byte(tbyte(0x50f8) + 0xa0f6) == 0 && common_mons() == 0 && mythBossBeaten() 
 )
 
 achievement(
     title = "Overly Prepared", points = 10,
     description = "Beat one of the three starting Myth's Boss having beaten every pokemon in it",
-    trigger = inGame() && byte(tbyte(0x50f8) + 0xa0f6) == 9 && common_mons() == 27 && bossBeaten() 
+    trigger = inGame() && byte(tbyte(0x50f8) + 0xa0f6) == 9 && common_mons() == 27 && mythBossBeaten() 
 )
 
 achievement(
     title = "I Could Do It Blindfolded", points = 5,
-    description = "In a single session, enter any Myth with a random team and win",
-    trigger = inGame() && once(byte(tbyte(0x50f8) + 0xa114) == 0xc) && never(byte(0x97a0) == 0x0b && byte(tbyte(0x50f8) + 0xa114) != 0xc && word(0xe830) <= 0x1a) &&
-              trigger_when(bossBeaten())
+    description = "In a single session, enter any of the three starting Myths with a random team and win",
+    trigger = inGame() && once(byte(tbyte(0x50f8) + 0xa114) == 0xc) && never(byte(0x97a0) == 0x0c) && never(byte(0x97a0) == 0x0b && byte(tbyte(0x50f8) + 0xa114) != 0xc && word(0xe830) <= 0x1a) &&
+              trigger_when(mythBossBeaten())
 )
 
 
@@ -326,13 +327,13 @@ achievement(
 achievement(
     title = "Breaking the Trinity", points = 5,
     description = "Beat the \"Nightmare After Christmas\" Story having beaten sub-Bosses only beforehand",
-    trigger = inGame() && byte(0x97a0) == 10 && byte(tbyte(0x50f8) + 0xa0f6) == 3 && common_mons() == 0 && bossBeaten() 
+    trigger = inGame() && byte(tbyte(0x50f8) + 0xa0f6) == 3 && common_mons() == 0 && storyBossBeaten() 
 )
 
 achievement(
     title = "Purge of the Nightmare", points = 5,
     description = "Beat the \"Nightmare After Christmas\" Story having beaten every pokemon in it",
-    trigger = inGame() && byte(0x97a0) == 10 && byte(tbyte(0x50f8) + 0xa0f6) == 3 && common_mons() == 9 && bossBeaten() 
+    trigger = inGame() && byte(tbyte(0x50f8) + 0xa0f6) == 3 && common_mons() == 9 && storyBossBeaten() 
 )
 
 // MYTHS/STORIES MASTERY
@@ -341,7 +342,7 @@ function mythBeatenWithAllArchetypes(startingOffset){
     thisOneTurned = always_false()
     for archIndex in range(0, 11)
     {
-        allIn = allIn && word(tbyte(0x50f8) + startingOffset + archIndex * 0x4) > 1
+        allIn = allIn && word(tbyte(0x50f8) + startingOffset + archIndex * 0x4) > 0
         thisOneTurned = thisOneTurned || prev(word(tbyte(0x50f8) + startingOffset + archIndex * 0x4) == 0)
     }
     return allIn && thisOneTurned
