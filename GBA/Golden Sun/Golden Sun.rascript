@@ -387,8 +387,8 @@ leaderboard(
     format = "VALUE", lower_is_better = true
 )
 
-rich_presence_conditional_display(word(0x8400) == 0, "On the Title Screen")
-rich_presence_conditional_display(word(0x8400) == 1, "In the Main Menu")
+rich_presence_conditional_display(location(0x0000), "On the Title Screen")
+rich_presence_conditional_display(location(0x0001), "In the Main Menu")
 rich_presence_conditional_display(word(0x8400) > 1, "{0} Lv {1}, {2} Lv {3}, {4} Lv {5}, {6} Lv {7}. IGT: {8}",
     rich_presence_lookup("CharID", byte(0x008438), CharIDLookup),
     rich_presence_value("Level", byte(0x00850F)),
@@ -413,7 +413,7 @@ achievement(title="Treasures of the Sanctum", points=2, type="missable",
              trigger=saveProtection() && prev(bit0(0x8228)) == 0 && location(0x000b) && measured(bit1(0x8220) + bit2(0x8220) + bit0(0x8228) == 3) 
 )
 
-// chestList = [[bitX(addr), location]]
+// chestList = [[bitX(addr), locationId]]
 function generalCaseChestCollection(chestList){
     sum = 0
     delta = always_false()
@@ -776,6 +776,128 @@ achievement(
                  
 )
 
+// Bosses challenges
+
+function ourMove() => byte(0x386a0) <= 3 && prev(word(0x386ec)) != word(0x386ec)
+// Note: those are all single enemy fights so we are sure of the id: 0x80
+function theirMove() => byte(0x386a0) == 0x80 && prev(word(0x386ec)) != word(0x386ec)
+
+/**
+
+
+
+achievement(
+    title = "You Don’t Have Hermes’ Water? I’ll Even the Odds!", points = 5, type="missable",
+    description = "Defeat Tret without using regenerative items, psynergy or djinns",
+    trigger = prev(word(0x008400)) != 1 &&
+              disable_when(byte(0x0386A0) <= 3 && prev(word(0x0386EC)) != word(0x0386EC) && word(0x0386EC) >= 87 &&
+                  word(0x0386EC) <= 98
+              ) && disable_when(byte(0x0386A0) <= 3 && prev(word(0x0386EC)) != word(0x0386EC) && word(0x0386EC) == 101) &&
+              disable_when(byte(0x0386A0) <= 3 && prev(word(0x0386EC)) != word(0x0386EC) && word(0x0386EC) >= 250 &&
+                  word(0x0386EC) <= 254
+              ) && disable_when(byte(0x0386A0) <= 3 && prev(word(0x0386EC)) != word(0x0386EC) && word(0x0386EC) == 258) &&
+              disable_when(byte(0x0386A0) <= 3 && prev(word(0x0386EC)) != word(0x0386EC) && word(0x0386EC) == 320) &&
+              word(0x008400) == 510 && word(0x008402) == 106 && prev(word(0x0388B0)) != 0 &&
+              trigger_when(word(0x0388B0) == 0) &&
+              (always_false() || (never(word(0x008400) < 510)))
+)
+
+*/
+
+achievement(
+    title="You Don’t Have Hermes’ Water? I’ll Even the Odds!", points = 5, type="missable",
+    description="Defeat Tret without using regenerative items, psynergy or djinns",
+    trigger = saveProtection() &&               
+              disable_when(ourMove() && word(0x386ec) >= 0x0057 && word(0x386ec) <= 0x0062) && // Pauses when anything regenerative (heal, revive) is used
+              disable_when(ourMove() && word(0x386ec) == 0x0065) &&
+              disable_when(ourMove() && word(0x386ec) >= 0x00fa && word(0x386ec) <= 0x00fe) &&
+              disable_when(ourMove() && word(0x386ec) == 0x0102) &&
+              disable_when(ourMove() && word(0x386ec) == 0x0140) &&              
+              location(0x01fe) && entrance(0x006a) && prev(word(0x388b0)) > 0 && trigger_when(word(0x388b0) == 0) // Triggers when the boss goes to 0 HP
+              && (always_false() || never(word(0x8400) < 0x01fe)) // Resets when out of fight
+)
+
+achievement(
+    title="It Doesn’t Take an Adept to Kill the Killer", points = 10, type="missable",
+    description="Defeat the beast of Mogall Forest using only physical damage or weapon awakenings. Non-offensive items are allowed",
+    trigger = saveProtection() && 
+              disable_when(ourMove() && word(0x386ec) > 0x0001 && word(0x386ec) < 0x00d2) && // Pauses when using anyhing but physical or non-offensive items
+              disable_when(ourMove() && word(0x386ec) > 0x00ee && word(0x386ec) < 0x00fa) && 
+              disable_when(ourMove() && word(0x386ec) > 0x0103) &&
+              location(0x01fe) && entrance(0x008b) && prev(word(0x388b0)) > 0 && trigger_when(word(0x388b0) == 0) // Triggers when the boss goes to 0 HP
+              && (always_false() || never(word(0x8400) < 0x01fe)) // Resets when out of fight
+)
+
+achievement(
+    title="You Weren’t Inept but Got Swept by the Adepts", points = 10, type="missable",
+    description="Defeat the Hydros Statue using only psynergy skills",
+    trigger = saveProtection() && 
+              disable_when(ourMove() && word(0x386ec) < 0x0003) && // Pauses when anything other that a psynergy is used
+              disable_when(ourMove() && word(0x386ec) > 0x0091) &&              
+              location(0x01fe) && entrance(0x009e) && prev(word(0x388b0)) > 0 && trigger_when(word(0x388b0) == 0) // Triggers when the boss goes to 0 HP
+              && (always_false() || never(word(0x8400) < 0x01fe)) // Resets when out of fight
+)
+
+achievement(
+    title="Djinnis Will Fight While We Recover from the Heat", points = 10, type="missable",
+    description="Defeat the Manticore using only Djinn attacks and Summons. You must start the fight with every Djinn Set",
+    trigger = saveProtection() && 
+              disable_when(ourMove() && word(0x386ec) < 0x012c) && // Pauses when anything but Djinns and Summons is used
+              disable_when(ourMove() && word(0x386ec) > 0x019c) &&
+              location(0x01fe) && entrance(0x00aa) && prev(word(0x388b0)) > 0 && trigger_when(word(0x388b0) == 0) // Triggers when the boss goes to 0 HP
+              && (always_false() || never(word(0x8400) < 0x01fe)) // Resets when out of fight
+)
+
+achievement(
+    title="Let's Mix It up for Fun", points = 10, type="missable",
+    description="Defeat the Kraken using after entering the fight as Apprentice, Brute, Pilgrim or Swordsman classes, or any of their evolved variations",
+    trigger = never(word(0x8400) != 0x6f && word(0x8400) < 0x01fe) && // Resets when out of fight and not in the oarsemen room
+              ((saveProtection() &&              
+               tally(4, 
+               once(prev(location(0x006d)) && location(0x01fe) && byte(0x8629) >= 0x46 && byte(0x8629) <= 0x4a), // Isaac in Apprentice line
+               once(prev(location(0x006d)) && location(0x01fe) && byte(0x8629) >= 0xa0 && byte(0x8629) <= 0xa5), // Isaac in Brute line
+               once(prev(location(0x006d)) && location(0x01fe) && byte(0x8629) >= 0x28 && byte(0x8629) <= 0x2c), // Isaac in Swordsman (Venus) line
+               once(prev(location(0x006d)) && location(0x01fe) && byte(0x8775) >= 0xa0 && byte(0x8775) <= 0xa5), // Garet in Brute line
+               once(prev(location(0x006d)) && location(0x01fe) && byte(0x8775) >= 0x32 && byte(0x8775) <= 0x36), // Garet in Swordsman (Mars) line
+               once(prev(location(0x006d)) && location(0x01fe) && byte(0x88c1) >= 0x8c && byte(0x88c1) <= 0x90), // Ivan in Pilgrim (Jupiter) line
+               once(prev(location(0x006d)) && location(0x01fe) && byte(0x8a0d) >= 0x82 && byte(0x8a0d) <= 0x86)  // Mia in Pilgrim (Mercury) line
+               ) &&  
+              location(0x01fe) && entrance(0x00d5) && prev(word(0x388b0)) > 0 && trigger_when(word(0x388b0) == 0)) || // Triggers when the boss goes to 0 HP
+              (word(0x8400) == 0x6f && bit2(0x8165) == 1 && bit3(0x008165) == 0  && trigger_when(always_false())))
+)
+
+achievement(
+    title="A Dragon Huh? I Bet WE Can Beat You Without Our Mythical Beasts!", points = 25, type="missable",
+    description="Defeat the final boss without using Summons",
+    trigger = saveProtection() && 
+              disable_when(ourMove() && word(0x386ec) >= 0x017c && word(0x386ec) <= 0x019c, until=word(0x8400) < 0x01fe) && // Pauses when Summons are used                
+              location(0x01fe) && entrance(0x015b) && prev(word(0x388b0)) > 0 && trigger_when(word(0x388b0) == 0) // Triggers when Tret goes to 0 HP
+)
+
+achievement(
+    title="We Won't Unleash Them on an Old Man", points = 25, type="missable",
+    description="Defeat Deadbeard without using Summons",
+    trigger = saveProtection() && 
+              never(word(0x8400) < 0x01fe) && // Resets when out of fight
+              disable_when(ourMove() && word(0x386ec) >= 0x017c && word(0x386ec) <= 0x019c, until=word(0x8400) < 0x01fe) && // Pauses when Summons are used         
+              location(0x01fe) && entrance(0x012e) && prev(word(0x388b0)) > 0 && trigger_when(word(0x388b0) == 0) // Triggers when Tret goes to 0 HP
+)
+
+achievement(
+    title="For an Undead Pirate, You Fight Pretty Ordinary", points = 25, type="missable",
+    description="Defeat Deadbeard without letting him cast any psynergy spell. Try to seal his psynergy with Luff or the Bind psynergy!",
+    trigger = saveProtection() && 
+              // Pauses when Deadbeard uses one of his moves
+              disable_when(theirMove() && word(0x386ec) == 0x20) && // Freeze Prism
+              disable_when(theirMove() && word(0x386ec) == 0x7f) && // Break
+              disable_when(theirMove() && word(0x386ec) == 0x66) && // Impact
+              disable_when(theirMove() && word(0x386ec) == 0x6e) && // Ward
+              disable_when(theirMove() && word(0x386ec) == 0x32) && // Inferno
+              disable_when(theirMove() && word(0x386ec) == 0x6a) && // Guard
+              disable_when(theirMove() && word(0x386ec) == 0x4a) && // Spark Plasma
+              location(0x01fe) && entrance(0x012e) && prev(word(0x388b0)) > 0 && trigger_when(word(0x388b0) == 0) // Triggers when the boss goes to 0 HP
+              && (always_false() || never(word(0x8400) < 0x01fe)) // Resets when out of fight
+)
 
 // SUBSET ACHIEVEMENTS
 
