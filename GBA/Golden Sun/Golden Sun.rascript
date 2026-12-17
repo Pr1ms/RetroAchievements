@@ -189,106 +189,6 @@ achievement(
     trigger = saveProtection() && location(0xbe) && prev(word(0x0084ea)) == 2 && measured(word(0x0084ea) == 3, when=byte(0x00850f) >= 40)
 )
 
-achievement(
-    title = "Mortal Danger", points = 10,
-    description = "Obtain the Assassin Blade.", id = 34237,
-    trigger = dword(0x008400) == 65725 && prev(dword(0x008400)) != 65537 && byte(0x007E30) == 23 &&
-              prev(byte(0x007E30)) == 3
-)
-
-achievement(
-    title = "Titan Blade", points = 10,
-    description = "Obtain the Gaia Blade", id = 34235, 
-    trigger = (dword(0x008400) == 852154 || dword(0x008400) == 917690) && prev(dword(0x008400)) != 65537 &&
-              bit6(0x008226) == 1 && prev(bit6(0x008226)) == 0
-)
-
-achievement(
-    title = "Demon Fire", points = 10,
-    description = "Obtain the Muramasa and the Cleric's Ring", id = 34236, 
-    trigger = (dword(0x008400) == 65659 || dword(0x008400) == 131195 || dword(0x008400) == 65658 || dword(0x008400) == 131194) &&
-              prev(dword(0x008400)) != 65537 && (bit4(0x00821C) + bit0(0x00821C)) == 2 &&
-              (prev(bit4(0x00821C)) + prev(bit0(0x00821C))) == 1
-)
-
-achievement(
-    title = "Dance of Ashura", points = 10,
-    description = "Obtain the Kikuichimonji", id = 34233, 
-    trigger = (prior(dword(0x008400)) == 1179831 || prior(dword(0x008400)) == 1048759 ||
-                  prior(dword(0x008400)) == 1114295 || prior(dword(0x008400)) == 983223 ||
-                  prior(dword(0x008400)) == 655543 || prior(dword(0x008400)) == 721079 ||
-                  prior(dword(0x008400)) == 458936 || prior(dword(0x008400)) == 786615 ||
-                  prior(dword(0x008400)) == 393399 || prior(dword(0x008400)) == 852151 ||
-                  prior(dword(0x008400)) == 131255 || prior(dword(0x008400)) == 1245367 ||
-                  prior(dword(0x008400)) == 65719 || prior(dword(0x008400)) == 65720 || prior(dword(0x008400)) == 196791 ||
-                  prior(dword(0x008400)) == 327863 || prior(dword(0x008400)) == 262327 ||
-                  prior(dword(0x008400)) == 196792 || prior(dword(0x008400)) == 131256 ||
-                  prior(dword(0x008400)) == 655544 || prior(dword(0x008400)) == 327864 ||
-                  prior(dword(0x008400)) == 524472 || prior(dword(0x008400)) == 590008 ||
-                  prior(dword(0x008400)) == 721080 || prior(dword(0x008400)) == 458935 ||
-                  prior(dword(0x008400)) == 917687 || prior(dword(0x008400)) == 262328 ||
-                  prior(dword(0x008400)) == 524471 || prior(dword(0x008400)) == 393400 ||
-                  prior(dword(0x008400)) == 1114297 || prior(dword(0x008400)) == 1048761 ||
-                  prior(dword(0x008400)) == 917689 || prior(dword(0x008400)) == 262330 ||
-                  prior(dword(0x008400)) == 655545 || prior(dword(0x008400)) == 393401 ||
-                  prior(dword(0x008400)) == 590009 || prior(dword(0x008400)) == 196793 ||
-                  prior(dword(0x008400)) == 327865 || prior(dword(0x008400)) == 131257 ||
-                  prior(dword(0x008400)) == 262329 || prior(dword(0x008400)) == 65722 || prior(dword(0x008400)) == 65721 ||
-                  prior(dword(0x008400)) == 196794 || prior(dword(0x008400)) == 131258 ||
-                  prior(dword(0x008400)) == 1179834 || prior(dword(0x008400)) == 590010 ||
-                  prior(dword(0x008400)) == 852153 || prior(dword(0x008400)) == 852154 ||
-                  prior(dword(0x008400)) == 655546 || prior(dword(0x008400)) == 721082 ||
-                  prior(dword(0x008400)) == 917690 || prior(dword(0x008400)) == 524474 ||
-                  prior(dword(0x008400)) == 1245370 || prior(dword(0x008400)) == 458937 ||
-                  prior(dword(0x008400)) == 327866 || prior(dword(0x008400)) == 721081 ||
-                  prior(dword(0x008400)) == 458938 || prior(dword(0x008400)) == 786617 ||
-                  prior(dword(0x008400)) == 1114298 || prior(dword(0x008400)) == 1507510 || prior(dword(0x008400)) == 393402
-              ) && (word(0x038588) == 25 || word(0x03858A) == 25 || word(0x03858C) == 25 || word(0x03858E) == 25) &&
-              (dword(0x008624) > prev(dword(0x008624)) || dword(0x008770) > prev(dword(0x008770)) ||
-                  dword(0x0088BC) > prev(dword(0x0088BC)) || dword(0x008A08) > prev(dword(0x008A08))
-              )
-)
-
-achievement(
-    title = "RNG Goddess", points = 10,
-    description = "Obtain the Blessed Mace", id = 34234, 
-    trigger = (prior(dword(0x008400)) == 1179831 || prior(dword(0x008400)) == 1048759 ||
-                  prior(dword(0x008400)) == 1114295 || prior(dword(0x008400)) == 983223 ||
-                  prior(dword(0x008400)) == 655543 || prior(dword(0x008400)) == 721079 ||
-                  prior(dword(0x008400)) == 458936 || prior(dword(0x008400)) == 786615 ||
-                  prior(dword(0x008400)) == 393399 || prior(dword(0x008400)) == 852151 ||
-                  prior(dword(0x008400)) == 131255 || prior(dword(0x008400)) == 1245367 ||
-                  prior(dword(0x008400)) == 65719 || prior(dword(0x008400)) == 65720 || prior(dword(0x008400)) == 196791 ||
-                  prior(dword(0x008400)) == 327863 || prior(dword(0x008400)) == 262327 ||
-                  prior(dword(0x008400)) == 196792 || prior(dword(0x008400)) == 131256 ||
-                  prior(dword(0x008400)) == 655544 || prior(dword(0x008400)) == 327864 ||
-                  prior(dword(0x008400)) == 524472 || prior(dword(0x008400)) == 590008 ||
-                  prior(dword(0x008400)) == 721080 || prior(dword(0x008400)) == 458935 ||
-                  prior(dword(0x008400)) == 917687 || prior(dword(0x008400)) == 262328 ||
-                  prior(dword(0x008400)) == 524471 || prior(dword(0x008400)) == 393400 ||
-                  prior(dword(0x008400)) == 1114297 || prior(dword(0x008400)) == 1048761 ||
-                  prior(dword(0x008400)) == 917689 || prior(dword(0x008400)) == 262330 ||
-                  prior(dword(0x008400)) == 655545 || prior(dword(0x008400)) == 393401 ||
-                  prior(dword(0x008400)) == 590009 || prior(dword(0x008400)) == 196793 ||
-                  prior(dword(0x008400)) == 327865 || prior(dword(0x008400)) == 131257 ||
-                  prior(dword(0x008400)) == 262329 || prior(dword(0x008400)) == 65722 || prior(dword(0x008400)) == 65721 ||
-                  prior(dword(0x008400)) == 196794 || prior(dword(0x008400)) == 131258 ||
-                  prior(dword(0x008400)) == 1179834 || prior(dword(0x008400)) == 590010 ||
-                  prior(dword(0x008400)) == 852153 || prior(dword(0x008400)) == 852154 ||
-                  prior(dword(0x008400)) == 655546 || prior(dword(0x008400)) == 721082 ||
-                  prior(dword(0x008400)) == 917690 || prior(dword(0x008400)) == 524474 ||
-                  prior(dword(0x008400)) == 1245370 || prior(dword(0x008400)) == 458937 ||
-                  prior(dword(0x008400)) == 327866 || prior(dword(0x008400)) == 721081 ||
-                  prior(dword(0x008400)) == 458938 || prior(dword(0x008400)) == 786617 ||
-                  prior(dword(0x008400)) == 1114298 || prior(dword(0x008400)) == 393402 ||
-                  prior(dword(0x008400)) == 19661310 || prior(dword(0x008400)) == 852141 ||
-                  prior(dword(0x008400)) == 1048749
-              ) && (word(0x038588) == 49 || word(0x03858A) == 49 || word(0x03858C) == 49 || word(0x03858E) == 49) &&
-              (dword(0x008624) > prev(dword(0x008624)) || dword(0x008770) > prev(dword(0x008770)) ||
-                  dword(0x0088BC) > prev(dword(0x0088BC)) || dword(0x008A08) > prev(dword(0x008A08))
-              )
-)
-
 rankToWord = {
     1: "first",
     2: "second",
@@ -387,6 +287,17 @@ leaderboard(
     format = "VALUE", lower_is_better = true
 )
 
+leaderboard(
+    title = "Fastest Run",
+    description = "Complete the game with the lowest in-game time you can manage!",
+    start  = saveProtection() && entrance(0x0009) && prev(location(0x00bc)) && location(0x0000),
+    cancel = always_false(),
+    submit = always_true(),
+    value  = measured(dword(0x1c9c)),
+    format = "FRAMES", lower_is_better = true
+)
+
+
 rich_presence_conditional_display(location(0x0000), "On the Title Screen")
 rich_presence_conditional_display(location(0x0001), "In the Main Menu")
 rich_presence_conditional_display(word(0x8400) > 1, "{0} Lv {1}, {2} Lv {3}, {4} Lv {5}, {6} Lv {7}. IGT: {8}",
@@ -470,10 +381,10 @@ achievement(title="Stealing from the Elderly", points = 5,
             [bit6(0x8224), 0x0033], 
             [bit0(0x822c), 0x0032],
             // Mercury Lighthouse
-            [bit4(0x8226), 0x0036],
-            [bit5(0x8226), 0x0035], 
-            [bit6(0x8226), 0x0037], 
-            [bit7(0x8226), 0x0037]])
+            [bit4(0x822c), 0x0036],
+            [bit5(0x822c), 0x0035], 
+            [bit6(0x822c), 0x0037], 
+            [bit7(0x822c), 0x0037]])
 )
 
 achievement(title="Lost My Way, Found Some Loot", points = 5,
@@ -491,27 +402,27 @@ achievement(title="Your Mine Is All Dried up Now", points = 5,
             description="Open every chest in Alpine Crossing and Altin Peak",
             trigger=saveProtection() && generalCaseChestCollection([
             // Alpine Crossing
-            [bit2(0x822f), 0x0058], 
+            [bit1(0x822e), 0x004a], 
             // Altin Peak
-            [bit3(0x822f), 0x0059],
-            [bit4(0x822f), 0x005a],
-            [bit5(0x822f), 0x005a],
-            [bit6(0x822f), 0x005a],
-            [bit7(0x822f), 0x005b]])
+            [bit7(0x8220), 0x0053],
+            [bit0(0x8221), 0x0056],
+            [bit6(0x822e), 0x004f],            
+            [bit7(0x822e), 0x0051],
+            [bit0(0x822f), 0x0054],
+            [bit1(0x822f), 0x0057]])
 )
 
 achievement(title="Time to Open Your Third Eye", points = 5,
             description="Open every chest in Lama Temple and Lamakan Desert",
             trigger=saveProtection() && generalCaseChestCollection([
             // Lama Temple 
-            [bit1(0x822e), 0x004a], 
+            [bit2(0x822f), 0x0058], 
             // Lamakan Desert
-            [bit7(0x8220), 0x0053],
-            [bit7(0x822e), 0x0051],
-            [bit0(0x822f), 0x0054],
-            [bit0(0x8221), 0x0056],
-            [bit1(0x822f), 0x0057],
-            [bit6(0x822e), 0x00f4]])
+            [bit3(0x822f), 0x0059],
+            [bit4(0x822f), 0x005a],
+            [bit5(0x822f), 0x005a],
+            [bit6(0x822f), 0x005a],
+            [bit7(0x822f), 0x005b]])
 )
 
 achievement(title="Taking Back from the Thieves", points = 10,
@@ -539,8 +450,8 @@ achievement(title="I'll Pay Myself for Years of Service Master", points = 3,
             [bit6(0x8230), 0x0067], 
             // Kalay Tunnel
             [bit4(0x8223), 0x009c],
-            [bit5(0x8223), 0x009c],
             [bit6(0x8223), 0x009c],
+            [bit7(0x8223), 0x009c],
             [bit0(0x8224), 0x009c],            
             [bit1(0x8224), 0x009c],
             [bit2(0x8224), 0x009a]])
@@ -566,7 +477,7 @@ achievement(title="There's Plenty Lying Around for a Desertic Area", points = 5,
             description="Open every chest in Suhalla, Suhalla Desert and Suhalla Gate",
             trigger=saveProtection() && generalCaseChestCollection([
             // Suhalla
-            [bit2(0x8235), 0x00a7], 
+            [bit5(0x8235), 0x00a7], 
             // Suhalla Desert
             [bit1(0x8236), 0x00a4],
             [bit2(0x8236), 0x00a5],
@@ -654,7 +565,7 @@ achievement(title="A Mayor's Reward", points=5, type="missable",
 )
 
 achievement(title="I'll Leave the Village in Your Hands", points=1, type="missable",
-            description="Enter Imil's sanctuary after lighting Mercury's lighthouse and let Mia say goodbye to her friends",
+            description="Enter Imil's sanctuary after lighting Mercury Lighthouse and let Mia say goodbye to her friends",
             trigger=saveProtection() && location(0x0033) && prev(bit6(0x8145)) < bit6(0x8145)
 )
 
@@ -695,9 +606,9 @@ achievement(
 )
 
 achievement(
-        title = "Couldn't we just use the Douse Drop?", points = 10,
-        description = "In a single session, make your way through Lamakan desert without being damaged by the extreme heat - Renter from Lama Temple's side to retry",
-        trigger = never(prev(word(0x8472) == 0x0258) && word(0x8472) == 0x0000) && 
+        title = "Couldn't We Just Use the Douse Drop?", points = 10,
+        description = "In a single session, make your way through Lamakan desert without being damaged by the extreme heat - Re-enter from Lama Temple's side to retry",
+        trigger = never(prev(word(0x8472) >= 0x0255) && word(0x8472) <= 0x0005) && 
                   never(prev(location(0x0059)) && location(0x0002)) && 
                   once(prev(location(0x0002)) && location(0x0059) && word(0x8402) == 0x0001) &&
                   trigger_when(prev(location(0x005c)) && location(0x0002))
@@ -751,10 +662,9 @@ function isaacPickedUpItem(itemId)
 achievement(
         title="Natural Born Athlete", points = 10, type = "missable",
         description = "During the Colloseum Finals, reach the center of the Arena before your opponent for all three 3 rounds without using any Psynergy shortcuts - Keep the received gear on you as proof",
-        trigger = saveProtection() &&               
-                   
-                  never(word(0x8400) != 0x01fe && word(0x8400) < 0x008c && word(0x8400) > 0x0091) && // resets for the stored hits                                       
-                 
+        trigger = saveProtection() &&                                          
+                  never(location(0x01fe) && (word(0x8402) < 0xee || word(0x8402) > 0xf1)) &&
+                  never(word(0x8400) != 0x01fe && word(0x8400) > 0x0091) && never(word(0x8400) < 0x008c) && // resets for the stored hits                                         
                 // never(bit1(0x80a0) > 0) && never(bit3(0x80a0) > 0) && never(bit4(0x80a0) > 0) && // Round 1 possible cheats
                 // never(bit0(0x80a6) > 0) && never(bit1(0x80a6) > 0) && never(bit2(0x80a6) > 0) && never(bit3(0x80a6) > 0) && never(bit4(0x80a6) > 0) && never(byte(0x80a8) > 0) && never(byte(0x80a9) > 0) && never(byte(0x80aa) > 0) && // Round 2 possible cheats
                 // never(bit0(0x80ac) > 0) && never(bit1(0x80ac) > 0) && never(bit2(0x80ac) > 0) && never(bit3(0x80ac) > 0) && never(byte(0x80ae) > 0)  &&// Round 3 possible cheats  
@@ -768,7 +678,7 @@ achievement(
                    once(byte(0x85d8) == 0x03 || byte(0x85da) == 0x03 || byte(0x85dc) == 0x03 || byte(0x85de) == 0x03 || byte(0x85e0) == 0x03 ||
                     byte(0x85e2) == 0x03 || byte(0x85e4) == 0x03 || byte(0x85e6) == 0x03 || byte(0x85e8) == 0x03 || byte(0x85ea) == 0x03 ||
                     byte(0x85ec) == 0x03 || byte(0x85ee) == 0x03 || byte(0x85f0) == 0x03 || byte(0x85f2) == 0x03 || byte(0x85f4) == 0x03)), 
-                  when = bit1(0x80a0) == 0 && bit3(0x80a0) == 0 && bit4(0x80a0) == 0 && // Round 1 possible cheats
+                  when = (bit1(0x80a0) == 0 || bit2(0x80a0) == 1) && bit3(0x80a0) == 0 && bit4(0x80a0) == 0 && // Round 1 possible cheats
                   bit0(0x80a6) == 0 && bit1(0x80a6) == 0 && bit2(0x80a6) == 0 && bit3(0x80a6) == 0 && bit4(0x80a6) == 0 && byte(0x80a8) == 0 && byte(0x80a9) == 0 && byte(0x80aa) == 0 && // Round 2 possible cheats
                   bit0(0x80ac) == 0 && bit1(0x80ac) == 0 && bit2(0x80ac) == 0 && bit3(0x80ac) == 0 && byte(0x80ae) == 0) && // Round 3 possible cheats  
                   
@@ -782,31 +692,9 @@ function ourMove() => byte(0x386a0) <= 3 && prev(word(0x386ec)) != word(0x386ec)
 // Note: those are all single enemy fights so we are sure of the id: 0x80
 function theirMove() => byte(0x386a0) == 0x80 && prev(word(0x386ec)) != word(0x386ec)
 
-/**
-
-
-
 achievement(
-    title = "You Don’t Have Hermes’ Water? I’ll Even the Odds!", points = 5, type="missable",
-    description = "Defeat Tret without using regenerative items, psynergy or djinns",
-    trigger = prev(word(0x008400)) != 1 &&
-              disable_when(byte(0x0386A0) <= 3 && prev(word(0x0386EC)) != word(0x0386EC) && word(0x0386EC) >= 87 &&
-                  word(0x0386EC) <= 98
-              ) && disable_when(byte(0x0386A0) <= 3 && prev(word(0x0386EC)) != word(0x0386EC) && word(0x0386EC) == 101) &&
-              disable_when(byte(0x0386A0) <= 3 && prev(word(0x0386EC)) != word(0x0386EC) && word(0x0386EC) >= 250 &&
-                  word(0x0386EC) <= 254
-              ) && disable_when(byte(0x0386A0) <= 3 && prev(word(0x0386EC)) != word(0x0386EC) && word(0x0386EC) == 258) &&
-              disable_when(byte(0x0386A0) <= 3 && prev(word(0x0386EC)) != word(0x0386EC) && word(0x0386EC) == 320) &&
-              word(0x008400) == 510 && word(0x008402) == 106 && prev(word(0x0388B0)) != 0 &&
-              trigger_when(word(0x0388B0) == 0) &&
-              (always_false() || (never(word(0x008400) < 510)))
-)
-
-*/
-
-achievement(
-    title="You Don’t Have Hermes’ Water? I’ll Even the Odds!", points = 5, type="missable",
-    description="Defeat Tret without using regenerative items, psynergy or djinns",
+    title="You Don't Have Hermes' Water? I'll Even the Odds!", points = 5, type="missable",
+    description="Defeat Tret without using regenerative items, regenerative psynergy or regenerative djinns",
     trigger = saveProtection() &&               
               disable_when(ourMove() && word(0x386ec) >= 0x0057 && word(0x386ec) <= 0x0062) && // Pauses when anything regenerative (heal, revive) is used
               disable_when(ourMove() && word(0x386ec) == 0x0065) &&
@@ -818,7 +706,7 @@ achievement(
 )
 
 achievement(
-    title="It Doesn’t Take an Adept to Kill the Killer", points = 10, type="missable",
+    title="It Doesn't Take an Adept to Kill the Killer", points = 10, type="missable",
     description="Defeat the beast of Mogall Forest using only physical damage or weapon awakenings. Non-offensive items are allowed",
     trigger = saveProtection() && 
               disable_when(ourMove() && word(0x386ec) > 0x0001 && word(0x386ec) < 0x00d2) && // Pauses when using anyhing but physical or non-offensive items
@@ -829,11 +717,11 @@ achievement(
 )
 
 achievement(
-    title="You Weren’t Inept but Got Swept by the Adepts", points = 10, type="missable",
+    title="You Weren't Inept but Got Swept by the Adepts", points = 10, type="missable",
     description="Defeat the Hydros Statue using only psynergy skills",
     trigger = saveProtection() && 
               disable_when(ourMove() && word(0x386ec) < 0x0003) && // Pauses when anything other that a psynergy is used
-              disable_when(ourMove() && word(0x386ec) > 0x0091) &&              
+              disable_when(ourMove() && word(0x386ec) > 0x00cf) &&              
               location(0x01fe) && entrance(0x009e) && prev(word(0x388b0)) > 0 && trigger_when(word(0x388b0) == 0) // Triggers when the boss goes to 0 HP
               && (always_false() || never(word(0x8400) < 0x01fe)) // Resets when out of fight
 )
@@ -842,6 +730,12 @@ achievement(
     title="Djinnis Will Fight While We Recover from the Heat", points = 10, type="missable",
     description="Defeat the Manticore using only Djinn attacks and Summons. You must start the fight with every Djinn Set",
     trigger = saveProtection() && 
+              once(prev(location(0x005b)) && location(0x01fe) && 
+              byte(0x8618) == byte(0x861c) && byte(0x8619) == byte(0x861d) && byte(0x861a) == byte(0x861e) && byte(0x861b) == byte(0x861f) && // Isaac all Djinns set
+              byte(0x8764) == byte(0x8768) && byte(0x8765) == byte(0x8769) && byte(0x8766) == byte(0x876a) && byte(0x8767) == byte(0x876b) && // Garet all Djinns set
+              byte(0x88b0) == byte(0x88b4) && byte(0x88b1) == byte(0x88b5) && byte(0x88b2) == byte(0x88b6) && byte(0x88b3) == byte(0x88b7) && // Mia all Djinns set
+              byte(0x89fc) == byte(0x8a00) && byte(0x89fd) == byte(0x8a01) && byte(0x89fe) == byte(0x8a02) && byte(0x89ff) == byte(0x8a03)    // Ivan all Djinns set
+              ) &&
               disable_when(ourMove() && word(0x386ec) < 0x012c) && // Pauses when anything but Djinns and Summons is used
               disable_when(ourMove() && word(0x386ec) > 0x019c) &&
               location(0x01fe) && entrance(0x00aa) && prev(word(0x388b0)) > 0 && trigger_when(word(0x388b0) == 0) // Triggers when the boss goes to 0 HP
@@ -850,7 +744,7 @@ achievement(
 
 achievement(
     title="Let's Mix It up for Fun", points = 10, type="missable",
-    description="Defeat the Kraken using after entering the fight as Apprentice, Brute, Pilgrim or Swordsman classes, or any of their evolved variations",
+    description="Defeat the Kraken after entering the fight as Apprentice, Brute, Pilgrim or Swordsman classes, or any of their evolved variations",
     trigger = never(word(0x8400) != 0x6f && word(0x8400) < 0x01fe) && // Resets when out of fight and not in the oarsemen room
               ((saveProtection() &&              
                tally(4, 
@@ -920,12 +814,12 @@ for luckyFountainItem in luckyFountainItems{
     achievement(
         title = luckyFountainItem[2], points = 5, set=achievementsetluckoftheadepts,
         description = "Win the " + luckyFountainItem[0] + " at the Tolbi Spring",    
-        trigger = saveProtection() && location(0x00bd) && prev(word(0x007E30)) == 0x03 && prev(word(0x007e2c)) == luckyFountainItem[1] && word(0x007e2c) == 0x01 && word(0x007E30) == luckyFountainItem[1]       
+        trigger = saveProtection() && location(0x00bd) && prev(word(0x007E30)) == 0x03 && prev(word(0x007e2c)) == luckyFountainItem[1] && word(0x007E30) == luckyFountainItem[1]       
     )
 }
 
 luckyWheelsItems = [
-    [0x00fa, "Mythril Shirt", "If I Ever Loose the Star Bag I Can Use This Instead"],
+    [0x00fa, "Mythril Shirt", "If I Ever Lose the Star Bag I Can Use This Instead"],
     [0x00fb, "Silk Shirt", "Silk Is Way Bulkier than Cotton, for Sure!"],
     [0x00fc, "Running Shirt", "Why Is It Already All Sweaty?"],
     [0x0100, "Hyper Boots", "Now We Can Kick Them Under the Belt"],
